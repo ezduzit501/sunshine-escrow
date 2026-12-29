@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunshine Escrow: crowdfunded public-records requests</title>
+  <meta name="description" content="Crowdfund a public-records request. The money moves only when the records do. Built on Stellar testnet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Libre+Franklin:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#bounties">Skip to requests</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="topline">
+        <span class="badge">Stellar Testnet</span>
+        <span class="contract">Contract <span id="contract-link" class="mono">loading</span></span>
+        <button id="connect-btn" class="btn btn-wallet" type="button">Connect Freighter</button>
+      </div>
+      <h1 class="nameplate">Sunshine Escrow</h1>
+      <p class="pitch">Crowdfund a public-records request. The money moves only when the records do.</p>
+      <p class="fund-note">
+        You need test XLM to pledge. Install <a href="https://www.freighter.app/" target="_blank" rel="noopener">Freighter</a>,
+        switch it to Testnet, then <a id="friendbot-link" href="#" target="_blank" rel="noopener">fund your account from Friendbot</a>.
+      </p>
+    </div>
+  </header>
+
+  <div id="demo-banner" class="banner" role="status" hidden></div>
+
+  <main class="wrap">
+    <section class="how" aria-labelledby="how-h">
+      <h2 id="how-h" class="section-h">How it works</h2>
+      <ol class="steps">
+        <li><span class="step-n">1</span><h3>Open a request</h3><p>A requester files a records request with an agency and opens it here with the legal response deadline.</p></li>
+        <li><span class="step-n">2</span><h3>The public pledges</h3><p>Anyone pledges XLM. The contract holds it in escrow. Nobody can spend it early.</p></li>
+        <li><span class="step-n">3</span><h3>Records arrive, money moves</h3><p>The requester posts the SHA-256 of the delivered records. An arbiter checks it and confirms, and the escrow releases.</p></li>
+        <li><span class="step-n">4</span><h3>Silence goes on the record</h3><p>If the deadline passes with no records, anyone can mark it Unanswered. That is a permanent on-chain record, and backers take their XLM back.</p></li>
+      </ol>
+    </section>
+
+    <section id="bounties" class="bounties" aria-labelledby="bounties-h">
+      <div class="section-bar">
+        <h2 id="bounties-h" class="section-h">Live requests</h2>
+        <button id="refresh-btn" class="link-btn" type="button">Refresh</button>
+      </div>
+      <div id="filters" class="filters" role="toolbar" aria-label="Filter requests"></div>
+      <div id="bounty-list" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section class="silence" aria-labelledby="wall-h">
+      <h2 id="wall-h" class="section-h">Wall of Silence</h2>
+      <p class="lede">Requests whose deadlines passed with no records. Marked on-chain, permanently.</p>
+      <div id="wall-list"></div>
+    </section>
+
+    <section class="open" aria-labelledby="open-h">
+      <h2 id="open-h" class="section-h">Open a new request</h2>
+      <form id="open-form" class="open-form" novalidate>
+        <label>Title
+          <input id="f-title" type="text" maxlength="120" required placeholder="What records are you asking for?">
+        </label>
+        <label>Agency
+          <input id="f-agency" type="text" maxlength="120" required placeholder="Which public body holds them?">
+        </label>
+        <label class="wide">Details
+          <textarea id="f-details" rows="4" maxlength="1000" placeholder="Date range, document types, the request reference number."></textarea>
+        </label>
+        <label>Arbiter address
+          <input id="f-arbiter" type="text" class="mono" spellcheck="false" autocomplete="off" placeholder="G…">
+          <span class="hint">Defaults to your own address for the demo. In production this is a trusted newsroom or a community multisig.</span>
+        </label>
+        <label>Response deadline
+          <input id="f-deadline" type="datetime-local" required>
+          <span class="hint">Your local time. Pledges close and refunds open after this.</span>
+        </label>
+        <div class="wide form-foot">
+          <button type="submit" class="btn">Open request</button>
+          <span id="open-note" class="muted small"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><a id="repo-link" href="#">Source code on GitHub</a></p>
+      <p>Demo data is fictional. Testnet only. No real money.</p>
+    </div>
+  </footer>
+
+  <div id="tx-status" class="tx-status" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="banner">This page needs JavaScript to read the contract.</p></noscript>
+</body>
+</html>

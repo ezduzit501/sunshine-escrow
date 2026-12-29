@@ -1,0 +1,4 @@
+target/
+node_modules/
+contracts/*/test_snapshots/
+.DS_Store

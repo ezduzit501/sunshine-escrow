@@ -1,0 +1,12 @@
+{
+  "name": "sunshine-escrow-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Deploy and seed Sunshine Escrow on Stellar testnet",
+  "scripts": {
+    "deploy:testnet": "node deploy-and-seed.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^15.1.0"
+  }
+}

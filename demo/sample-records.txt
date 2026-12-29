@@ -1,0 +1,14 @@
+SAMPLE RECORDS PRODUCTION (FICTIONAL DEMO DATA)
+Agency: City of Port Calder Police Department (fictional)
+Request: Plate reader contract and data-sharing agreements, 2024-2026
+
+This file stands in for the documents an agency would produce. Its SHA-256
+is what the requester posts on chain with submit_delivery, so anyone can
+check that the published records are the ones the arbiter confirmed.
+
+1. Master services agreement, plate reader cameras (placeholder)
+2. Invoice summary, fiscal years 2024-2026 (placeholder)
+3. Data-sharing agreements with outside agencies (placeholder)
+4. List of outside agencies with system access (placeholder)
+
+No real agency, person or record is described here.
