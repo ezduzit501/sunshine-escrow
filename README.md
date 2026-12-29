@@ -13,6 +13,8 @@ agency missed its deadline, and every backer gets a refund.
 
 Built for **Stellar Hacks: Full Orbit**.
 
+**Live app:** https://sunshine-escrow.vercel.app
+
 > All requests, agencies and records in this repo and in the demo are
 > fictional. Testnet only. No real money.
 
