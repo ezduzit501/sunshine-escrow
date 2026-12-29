@@ -8,5 +8,8 @@
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^15.1.0"
+  },
+  "overrides": {
+    "axios": "^1.16.1"
   }
 }
