@@ -109,7 +109,7 @@ artifacts/                   Release wasm that gets deployed, with SHA256SUMS
 scripts/deploy-and-seed.mjs  Deploys to testnet and seeds the demo requests
 web/                         Static front end (no build step)
 demo/sample-records.txt      Stand-in for a records production; its hash is posted on chain
-deployments/testnet.json     Contract ID and transaction hashes (written by the deploy script)
+deployments/testnet.json     Written by the deploy script when it runs. Not present in this repo yet, because the Sunshine contract deploy is pending.
 ```
 
 ## Run it
@@ -192,3 +192,32 @@ AlreadyFinal=9`.
 ## License
 
 MIT
+
+## Organizer checklist
+
+- Public repo with full source: this repo. Contract source is in `contracts/sunshine-escrow/src/`, front end source is in `web/`, deploy and seed script is `scripts/deploy-and-seed.mjs`, and release wasm artifacts are in `artifacts/`.
+- Who it is for: public-records requesters, community backers, reporters, researchers, and arbiters such as a newsroom or press-freedom group.
+- How it works: see "How it works" and "Contract interface" above.
+- Stellar proof, stated plainly: the Sunshine Escrow contract in this repo is not claimed as deployed yet. The deployment block above says "Contract ID: _pending deploy_", and there is no `deployments/testnet.json` in this repo yet. Do not score this repo as if a Sunshine contract ID or Sunshine transaction hashes exist. The companion FOIA Bounty Escrow build has separate deployed testnet proof in its own public repo: https://github.com/ezduzit501/foia-bounty-escrow, contract `CAUOHUHOTFDBRQ55DUJZMH5IOJFBPRRR6NFJ5YJP4N3ID23W5SZUTBU5`. That is a different contract and is not Sunshine deployment proof.
+- Live link: https://sunshine-escrow.vercel.app. If the contract cannot be reached, the page shows clearly labeled sample data. All demo requests, agencies, and records are fictional.
+- Video: no YouTube or Vimeo link is claimed in this README. Video is optional for this hackathon.
+- Unfinished or mocked: Sunshine testnet deployment and seeding are unfinished in this repo, live demo data may be sample data, all agencies and records are fictional, testnet only, no real money, and no agency, newsroom, court, or mainnet integration is claimed.
+
+## How to run
+
+Environment variables: none required for tests or the static front end. No secrets are needed, and the deploy script never writes a secret key to disk. It creates fresh throwaway testnet accounts and needs network access to `soroban-testnet.stellar.org` and `friendbot.stellar.org`.
+
+```bash
+# Tests, from the repo root
+cargo test
+
+# Front end locally
+python3 -m http.server -d web 8080
+# open http://localhost:8080
+
+# Deploy to testnet and seed fictional demo requests
+npm ci --prefix scripts
+node scripts/deploy-and-seed.mjs
+```
+
+The deploy command is the unfinished step in this repo. Until it has run and `deployments/testnet.json` exists, there is no Sunshine contract ID to verify.
