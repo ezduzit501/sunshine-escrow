@@ -1,0 +1,28 @@
+name: Deploy to testnet
+# Manual only. Deploys the committed wasm with fresh throwaway friendbot
+# accounts, seeds the four fictional demo requests, and commits the public
+# record (contract ID and transaction hashes, never keys) back to the repo.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check committed wasm hashes
+        run: sha256sum -c artifacts/SHA256SUMS
+      - run: npm ci --prefix scripts
+      - name: Deploy and seed
+        run: node scripts/deploy-and-seed.mjs
+      - name: Commit deployment record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deployments/testnet.json web/deployment.json
+          git commit -m "Record testnet deployment of sunshine-escrow"
+          git push

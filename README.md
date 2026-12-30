@@ -18,6 +18,13 @@ Built for **Stellar Hacks: Full Orbit**.
 > All requests, agencies and records in this repo and in the demo are
 > fictional. Testnet only. No real money.
 
+## Judge quickstart
+
+1. **Tests, no keys:** `cargo test` at the repo root runs 20 contract tests.
+2. **Committed wasm:** `sha256sum -c artifacts/SHA256SUMS`.
+3. **Live app:** https://sunshine-escrow.vercel.app. Until `web/deployment.json` exists it shows labeled sample data.
+4. **On-chain proof:** see "Testnet deployment" below. It reads _pending deploy_ until the deploy has run, and nothing on chain is claimed before then.
+
 ## Why this matters
 
 Public-records requests are how reporters, researchers and ordinary people
@@ -136,6 +143,10 @@ sha256sum target/wasm32v1-none/release/sunshine_escrow.wasm   # compare with art
 ```
 
 ### Deploy to testnet and seed the demo
+
+From GitHub, no local setup: open the repo's **Actions** tab, pick **Deploy to testnet**, press **Run workflow**. It runs the script below on GitHub's machines and commits `deployments/testnet.json` and `web/deployment.json` back to `main`.
+
+Locally:
 
 ```bash
 npm ci --prefix scripts
