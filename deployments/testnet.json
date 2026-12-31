@@ -1,0 +1,137 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "protocolVersion": 30,
+  "sorobanSdk": "30.1.0",
+  "contractId": "CBER6TQU7DSZO3GFQEIDL25JTSHS3UUGXFB5L7S2KCQREFWOEWL2QUNS",
+  "contractUrl": "https://stellar.expert/explorer/testnet/contract/CBER6TQU7DSZO3GFQEIDL25JTSHS3UUGXFB5L7S2KCQREFWOEWL2QUNS",
+  "wasmFile": "artifacts/sunshine_escrow.wasm",
+  "wasmSha256": "142b460fd43771cd5956f6ea5a97ee144fcf4ec5eff1a2ed2a8ecb929a7295c7",
+  "pledgeToken": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "deployedAt": "2026-12-31T14:51:18.633Z",
+  "demoAccounts": {
+    "requester": "GCCYDJNXSHLSDZQDH72EPJZKUSGIMKQL5KWWHI3ESYFX7X5GTUNDLS4B",
+    "arbiter": "GBDF5DW4JQLKER6JYEPJFZZE6IIA4W7EDX52ONWW26LWXC55NNLJQRM4",
+    "backers": [
+      "GD3FTRFGJKLOZKAZIQC55QWOYTTY3VMKTCO3LUYO3J5TGQC5T553SNAK",
+      "GCRPL3DYWTZPDBLU62QULK6VFRCT3BEQ3XKAPMB5FTD7BPI7L64XZCKJ",
+      "GAIJL4F7H3WC76CV4BKPYRUBZ45MOBRQFSQ3QWSNZSRLFY4JWZIE5HBH"
+    ]
+  },
+  "demoRequests": {
+    "delivered": 1,
+    "open": 2,
+    "submitted": 3,
+    "unanswered": 4
+  },
+  "transactions": [
+    {
+      "label": "upload wasm",
+      "hash": "04c032a42369e3228d39ce7685c35240799a9a6b1556b729eaf596b69508aa0f",
+      "url": "https://stellar.expert/explorer/testnet/tx/04c032a42369e3228d39ce7685c35240799a9a6b1556b729eaf596b69508aa0f",
+      "ledger": 6540970
+    },
+    {
+      "label": "deploy contract",
+      "hash": "5c1f1756016b4bca4c87b8c70e6157cd2e9a3ea32970129c20bdd50df0857c26",
+      "url": "https://stellar.expert/explorer/testnet/tx/5c1f1756016b4bca4c87b8c70e6157cd2e9a3ea32970129c20bdd50df0857c26",
+      "ledger": 6540971
+    },
+    {
+      "label": "A: open request",
+      "hash": "500f99bf6dda8b8e543c239c1e43ba829a81f297885186fb51f72b60b461e7c7",
+      "url": "https://stellar.expert/explorer/testnet/tx/500f99bf6dda8b8e543c239c1e43ba829a81f297885186fb51f72b60b461e7c7",
+      "ledger": 6540972
+    },
+    {
+      "label": "A: backer 1 pledges 150 XLM",
+      "hash": "39c470fe28dcc2bdc5a85699659fd97bed9ed0fd3dd5f8f33c7bfc86a328f211",
+      "url": "https://stellar.expert/explorer/testnet/tx/39c470fe28dcc2bdc5a85699659fd97bed9ed0fd3dd5f8f33c7bfc86a328f211",
+      "ledger": 6540973
+    },
+    {
+      "label": "A: backer 2 pledges 60 XLM",
+      "hash": "f4fd7f3afca49e675995a0455998e55e5de841b6a5aa89312bac330bd1ee91b7",
+      "url": "https://stellar.expert/explorer/testnet/tx/f4fd7f3afca49e675995a0455998e55e5de841b6a5aa89312bac330bd1ee91b7",
+      "ledger": 6540974
+    },
+    {
+      "label": "A: requester posts SHA-256 of delivered records",
+      "hash": "3526efaf9da8be521a921bd8e1c5611c3b2f16995042c76a8770618bc19b8657",
+      "url": "https://stellar.expert/explorer/testnet/tx/3526efaf9da8be521a921bd8e1c5611c3b2f16995042c76a8770618bc19b8657",
+      "ledger": 6540975
+    },
+    {
+      "label": "A: arbiter confirms, escrow pays requester",
+      "hash": "2f8d0859161fe49e6ae8195031317388be466d15cfd0fa467d016dc5f6a36cd9",
+      "url": "https://stellar.expert/explorer/testnet/tx/2f8d0859161fe49e6ae8195031317388be466d15cfd0fa467d016dc5f6a36cd9",
+      "ledger": 6540976
+    },
+    {
+      "label": "B: open request",
+      "hash": "2a9d6a1de6da453cb1d6c250da4d9fba6fb2c585f46af4f9e4ecac1f5e5218c6",
+      "url": "https://stellar.expert/explorer/testnet/tx/2a9d6a1de6da453cb1d6c250da4d9fba6fb2c585f46af4f9e4ecac1f5e5218c6",
+      "ledger": 6540977
+    },
+    {
+      "label": "B: backer 1 pledges 40 XLM",
+      "hash": "57998e966eca16367ea21ea69a654e66aec355356867c7ea4e8d51a9e1466b4b",
+      "url": "https://stellar.expert/explorer/testnet/tx/57998e966eca16367ea21ea69a654e66aec355356867c7ea4e8d51a9e1466b4b",
+      "ledger": 6540978
+    },
+    {
+      "label": "B: backer 3 pledges 25 XLM",
+      "hash": "94730934189e19d6afeabdc0410708434520f5142fc72d0ef51bb48f02752a16",
+      "url": "https://stellar.expert/explorer/testnet/tx/94730934189e19d6afeabdc0410708434520f5142fc72d0ef51bb48f02752a16",
+      "ledger": 6540979
+    },
+    {
+      "label": "C: open request",
+      "hash": "e917ad11806faf8da539a410b60ef02b0023a62890c5e12a2ffeb21b172d8bf5",
+      "url": "https://stellar.expert/explorer/testnet/tx/e917ad11806faf8da539a410b60ef02b0023a62890c5e12a2ffeb21b172d8bf5",
+      "ledger": 6540980
+    },
+    {
+      "label": "C: backer 2 pledges 30 XLM",
+      "hash": "bcd4481d87ad2f48c8eeabd5be2d0b5f08404ec0982a8554732035e3cfb55a0a",
+      "url": "https://stellar.expert/explorer/testnet/tx/bcd4481d87ad2f48c8eeabd5be2d0b5f08404ec0982a8554732035e3cfb55a0a",
+      "ledger": 6540981
+    },
+    {
+      "label": "C: requester posts delivery, awaiting arbiter",
+      "hash": "491890fc4fb19460f304054a12a2f3b0fab808df9e563ac031596f4d11f7a4a1",
+      "url": "https://stellar.expert/explorer/testnet/tx/491890fc4fb19460f304054a12a2f3b0fab808df9e563ac031596f4d11f7a4a1",
+      "ledger": 6540982
+    },
+    {
+      "label": "D: open request (75 second deadline)",
+      "hash": "455c2258f60a5826bfee32d7f50793f659654b6bb0817536f752e805ebbdf882",
+      "url": "https://stellar.expert/explorer/testnet/tx/455c2258f60a5826bfee32d7f50793f659654b6bb0817536f752e805ebbdf882",
+      "ledger": 6540983
+    },
+    {
+      "label": "D: backer 3 pledges 20 XLM",
+      "hash": "2861b3449caeddfbb0b7975aa5033e9fa245621f1ae0f9f56f648a32052e2255",
+      "url": "https://stellar.expert/explorer/testnet/tx/2861b3449caeddfbb0b7975aa5033e9fa245621f1ae0f9f56f648a32052e2255",
+      "ledger": 6540984
+    },
+    {
+      "label": "D: backer 1 pledges 10 XLM",
+      "hash": "0f0a778cc7717e8b6a30d9d414cef28dba0bf2b70be08b1ec7656289c1ad6f3d",
+      "url": "https://stellar.expert/explorer/testnet/tx/0f0a778cc7717e8b6a30d9d414cef28dba0bf2b70be08b1ec7656289c1ad6f3d",
+      "ledger": 6540985
+    },
+    {
+      "label": "D: anyone marks it Unanswered (on-chain record)",
+      "hash": "c2e286cdff64eaa61a955681e977f58e5a4b1763c054478c676fc77bd23cba4a",
+      "url": "https://stellar.expert/explorer/testnet/tx/c2e286cdff64eaa61a955681e977f58e5a4b1763c054478c676fc77bd23cba4a",
+      "ledger": 6541002
+    },
+    {
+      "label": "D: backer 3 refunded",
+      "hash": "eb11aa4d36cbdcb1b3f9680defbe3ad93b940e8111887e05e48d9542962cf8ee",
+      "url": "https://stellar.expert/explorer/testnet/tx/eb11aa4d36cbdcb1b3f9680defbe3ad93b940e8111887e05e48d9542962cf8ee",
+      "ledger": 6541003
+    }
+  ]
+}
