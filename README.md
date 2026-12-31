@@ -88,7 +88,7 @@ Design choices:
 - **Stellar Asset Contract** for native XLM as the escrow token.
 - **`#[contractevent]`** typed events and **`#[contracterror]`** typed errors.
 - **Stellar RPC** (`simulateTransaction`, `prepareTransaction`,
-  `sendTransaction`) from `@stellar/stellar-sdk` 15, and the **Freighter**
+  `sendTransaction`) from `@stellar/stellar-sdk` 16.4, and the **Freighter**
   wallet for signing in the browser.
 
 ## Testnet deployment

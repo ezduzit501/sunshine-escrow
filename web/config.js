@@ -24,9 +24,9 @@ export const REPO_URL = "https://github.com/ezduzit501/sunshine-escrow";
 // builds the Stellar SDK documents for browsers; esm.sh ES module builds are
 // the fallback.
 export const STELLAR_SDK_SOURCES = [
-  { type: "umd", url: "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@15/dist/stellar-sdk.min.js", global: "StellarSdk" },
-  { type: "esm", url: "https://esm.sh/@stellar/stellar-sdk@15" },
-  { type: "umd", url: "https://unpkg.com/@stellar/stellar-sdk@15/dist/stellar-sdk.min.js", global: "StellarSdk" },
+  { type: "umd", url: "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@16.4.1/dist/stellar-sdk.min.js", global: "StellarSdk" },
+  { type: "esm", url: "https://esm.sh/@stellar/stellar-sdk@16.4.1" },
+  { type: "umd", url: "https://unpkg.com/@stellar/stellar-sdk@16.4.1/dist/stellar-sdk.min.js", global: "StellarSdk" },
 ];
 
 export const FREIGHTER_SOURCES = [
