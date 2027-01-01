@@ -22,8 +22,8 @@ Built for **Stellar Hacks: Full Orbit**.
 
 1. **Tests, no keys:** `cargo test` at the repo root runs 20 contract tests.
 2. **Committed wasm:** `sha256sum -c artifacts/SHA256SUMS`.
-3. **Live app:** https://sunshine-escrow.vercel.app. Until `web/deployment.json` exists it shows labeled sample data.
-4. **On-chain proof:** see "Testnet deployment" below. It reads _pending deploy_ until the deploy has run, and nothing on chain is claimed before then.
+3. **Live app:** https://sunshine-escrow.vercel.app. It reads the deployed contract from `web/deployment.json`; if the network can't be reached it falls back to labeled sample data.
+4. **On-chain proof:** see "Testnet deployment" below. The contract is deployed on testnet: `CBER6TQU7DSZO3GFQEIDL25JTSHS3UUGXFB5L7S2KCQREFWOEWL2QUNS`.
 
 ## Why this matters
 
@@ -105,7 +105,12 @@ run. The seed script creates four fictional requests that cover every state:
 | D. Drone flight logs, Marrow Valley Public Safety (fictional) | Unanswered, one backer refunded |
 
 <!-- DEPLOYMENT-START -->
-Contract ID: _pending deploy_
+**`sunshine-escrow` is deployed on Stellar testnet** (December 31, 2026, protocol 30, by this repo's Deploy to testnet GitHub Action).
+
+- Contract ID: `CBER6TQU7DSZO3GFQEIDL25JTSHS3UUGXFB5L7S2KCQREFWOEWL2QUNS` ([stellar.expert](https://stellar.expert/explorer/testnet/contract/CBER6TQU7DSZO3GFQEIDL25JTSHS3UUGXFB5L7S2KCQREFWOEWL2QUNS))
+- Deploy transaction: `5c1f1756016b4bca4c87b8c70e6157cd2e9a3ea32970129c20bdd50df0857c26` ([stellar.expert](https://stellar.expert/explorer/testnet/tx/5c1f1756016b4bca4c87b8c70e6157cd2e9a3ea32970129c20bdd50df0857c26))
+- Wasm SHA-256 on chain: `142b460fd43771cd5956f6ea5a97ee144fcf4ec5eff1a2ed2a8ecb929a7295c7`, the same as `artifacts/SHA256SUMS`.
+- All 18 transactions (upload, deploy and demo seeding), each labeled with its explorer link: [`deployments/testnet.json`](deployments/testnet.json).
 <!-- DEPLOYMENT-END -->
 
 ## Repository layout
@@ -116,7 +121,7 @@ artifacts/                   Release wasm that gets deployed, with SHA256SUMS
 scripts/deploy-and-seed.mjs  Deploys to testnet and seeds the demo requests
 web/                         Static front end (no build step)
 demo/sample-records.txt      Stand-in for a records production; its hash is posted on chain
-deployments/testnet.json     Written by the deploy script when it runs. Not present in this repo yet, because the Sunshine contract deploy is pending.
+deployments/testnet.json     Deployment record: contract ID, wasm hash and all 18 transactions
 ```
 
 ## Run it
@@ -209,10 +214,10 @@ MIT
 - Public repo with full source: this repo. Contract source is in `contracts/sunshine-escrow/src/`, front end source is in `web/`, deploy and seed script is `scripts/deploy-and-seed.mjs`, and release wasm artifacts are in `artifacts/`.
 - Who it is for: public-records requesters, community backers, reporters, researchers, and arbiters such as a newsroom or press-freedom group.
 - How it works: see "How it works" and "Contract interface" above.
-- Stellar proof, stated plainly: the Sunshine Escrow contract in this repo is not claimed as deployed yet. The deployment block above says "Contract ID: _pending deploy_", and there is no `deployments/testnet.json` in this repo yet. Do not score this repo as if a Sunshine contract ID or Sunshine transaction hashes exist. The companion FOIA Bounty Escrow build has separate deployed testnet proof in its own public repo: https://github.com/ezduzit501/foia-bounty-escrow, contract `CAUOHUHOTFDBRQ55DUJZMH5IOJFBPRRR6NFJ5YJP4N3ID23W5SZUTBU5`. That is a different contract and is not Sunshine deployment proof.
+- Stellar proof: the Sunshine Escrow contract in this repo is deployed on testnet. `sunshine-escrow` contract ID: `CBER6TQU7DSZO3GFQEIDL25JTSHS3UUGXFB5L7S2KCQREFWOEWL2QUNS` (https://stellar.expert/explorer/testnet/contract/CBER6TQU7DSZO3GFQEIDL25JTSHS3UUGXFB5L7S2KCQREFWOEWL2QUNS). Deploy transaction: `5c1f1756016b4bca4c87b8c70e6157cd2e9a3ea32970129c20bdd50df0857c26`. All 18 transactions are in `deployments/testnet.json`. The older FOIA Bounty Escrow build (https://github.com/ezduzit501/foia-bounty-escrow, contract `CAUOHUHOTFDBRQ55DUJZMH5IOJFBPRRR6NFJ5YJP4N3ID23W5SZUTBU5`) is a different, earlier contract and is not Sunshine proof.
 - Live link: https://sunshine-escrow.vercel.app. If the contract cannot be reached, the page shows clearly labeled sample data. All demo requests, agencies, and records are fictional.
-- Video: no YouTube or Vimeo link is claimed in this README. Video is optional for this hackathon.
-- Unfinished or mocked: Sunshine testnet deployment and seeding are unfinished in this repo, live demo data may be sample data, all agencies and records are fictional, testnet only, no real money, and no agency, newsroom, court, or mainnet integration is claimed.
+- Video: https://www.youtube.com/watch?v=L6XldxO1BqQ
+- Unfinished or mocked: live demo data may be sample data if the network can't be reached, all agencies and records are fictional, testnet only, no real money, and no agency, newsroom, court, or mainnet integration is claimed.
 
 ## How to run
 

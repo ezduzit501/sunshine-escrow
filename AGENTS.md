@@ -23,7 +23,7 @@ Environment variables: none required. Do not add secrets, seed phrases, or priva
 
 ## Stellar proof
 
-No Sunshine contract ID or transaction hash is claimed yet. README deployment block says pending deploy and `deployments/testnet.json` is not in this repo yet. Companion FOIA Bounty Escrow deployed proof is separate: contract `CAUOHUHOTFDBRQ55DUJZMH5IOJFBPRRR6NFJ5YJP4N3ID23W5SZUTBU5` in https://github.com/ezduzit501/foia-bounty-escrow
+Sunshine Escrow is deployed on testnet. `sunshine-escrow` contract ID: `CBER6TQU7DSZO3GFQEIDL25JTSHS3UUGXFB5L7S2KCQREFWOEWL2QUNS` (https://stellar.expert/explorer/testnet/contract/CBER6TQU7DSZO3GFQEIDL25JTSHS3UUGXFB5L7S2KCQREFWOEWL2QUNS). Deploy transaction: `5c1f1756016b4bca4c87b8c70e6157cd2e9a3ea32970129c20bdd50df0857c26`. All 18 transactions are in `deployments/testnet.json`. Companion FOIA Bounty Escrow is a different, earlier contract: `CAUOHUHOTFDBRQ55DUJZMH5IOJFBPRRR6NFJ5YJP4N3ID23W5SZUTBU5` in https://github.com/ezduzit501/foia-bounty-escrow
 
 ## Honest limits
 
